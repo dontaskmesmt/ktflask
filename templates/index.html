@@ -1,0 +1,18 @@
+<h1>Игры</h1>
+
+<form>
+    <input name="q" value="{{ query }}" placeholder="Название">
+    <button>Найти</button>
+</form>
+
+<a href="/add">Добавить игру</a>
+
+{% for game in games %}
+    <p>
+        {{ game.title }}
+        <a href="/edit/{{ game.id }}">Изменить</a>
+    </p>
+    <form method="post" action="/delete/{{ game.id }}">
+        <button>Удалить</button>
+    </form>
+{% endfor %}
